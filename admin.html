@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Admin | Netuno Portfolio</title>
+</head>
+<body class="admin-page">
+    <header>
+        <a href="index.html" class="logo">Netuno</a>
+
+        <nav class="admin-nav" aria-label="Navegacao administrativa">
+            <a href="index.html">Ver site</a>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <section class="admin-shell" aria-labelledby="admin-title">
+            <div class="section-heading admin-heading">
+                <span>Painel</span>
+                <h1 id="admin-title">Mensagens recebidas</h1>
+                <p>Acesse as mensagens enviadas pelo formulario de contato do portfolio.</p>
+            </div>
+
+            <form class="contact-form admin-card" id="admin-login-form">
+                <div class="form-row">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" placeholder="admin" autocomplete="username" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" placeholder="Sua senha" autocomplete="current-password" required>
+                </div>
+
+                <button class="btn" type="submit">Entrar</button>
+                <p class="form-message" id="admin-message" aria-live="polite"></p>
+            </form>
+
+            <div class="admin-panel" id="messages-panel" hidden>
+                <div class="admin-panel-header">
+                    <div>
+                        <span>Inbox</span>
+                        <h2>Contatos</h2>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="service-button" id="refresh-button" type="button">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Atualizar
+                        </button>
+                        <button class="service-button" id="logout-button" type="button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Sair
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages-list" id="messages-list" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

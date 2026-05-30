@@ -1,0 +1,8 @@
+{
+  "name": "netuno-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node js/server.js"
+  }
+}

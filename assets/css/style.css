@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+:root {
+    --main-color: #b74b4b;
+    --bg-color: #000000;
+    --second-bg-color: #161616;
+    --text-color: #ffffff;
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --panel-bg: rgba(22, 22, 22, 0.86);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --success-color: #6ee78f;
+    --error-color: #ff7a7a;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(230, 0, 0, 0.58) 0%, rgba(95, 0, 0, 0.35) 28%, transparent 58%),
+        repeating-radial-gradient(ellipse at 18% 55%, transparent 0 1.2rem, rgba(255, 0, 0, 0.2) 1.3rem 1.45rem, transparent 1.6rem 2.6rem),
+        repeating-radial-gradient(ellipse at 72% 42%, transparent 0 1.5rem, rgba(255, 0, 0, 0.22) 1.65rem 1.8rem, transparent 2rem 3.4rem),
+        repeating-radial-gradient(ellipse at 48% 8%, transparent 0 1.1rem, rgba(170, 0, 0, 0.18) 1.25rem 1.4rem, transparent 1.55rem 2.8rem),
+        linear-gradient(130deg, transparent 0 28%, rgba(180, 0, 0, 0.16) 36%, transparent 46% 100%),
+        linear-gradient(180deg, #000000 0%, #050000 58%, #120000 100%);
+    background-size: cover, 56rem 32rem, 62rem 36rem, 48rem 30rem, cover, cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   HEADER & NAVEGAÇÃO
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 1px solid rgba(183, 75, 75, 0.1);
+}
+
+.logo {
+    font-size: 3rem;
+    color: var(--main-color);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.12rem;
+    transition: var(--transition);
+}
+
+.brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px rgba(183, 75, 75, 0.55);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 15px var(--main-color);
+}
+
+nav a {
+    font-size: 1.8rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--main-color);
+    border-bottom: 3px solid var(--main-color);
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background: transparent;
+    color: var(--main-color);
+    border: 2px solid var(--main-color);
+    border-radius: 0.8rem;
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-toggle:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+}
+
+/* ==========================================================================
+   SEÇÃO HOME
+   ========================================================================== */
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+}
+
+.home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+}
+
+.home-content h1 {
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-content h3 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.home-content p {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+span {
+    color: var(--main-color);
+}
+
+/* IMAGEM PROFILE */
+.home-img img {
+    width: clamp(24rem, 32vw, 42rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--main-color);
+    box-shadow: 0 0 25px var(--main-color);
+    transition: 0.4s ease-in-out;
+}
+
+.home-img img:hover {
+    transform: rotate(2deg) scale(1.02);
+    box-shadow: 0 0 50px var(--main-color);
+}
+
+/* ==========================================================================
+   SERVICES
+   ========================================================================== */
+.services {
+    background: rgba(0, 0, 0, 0.62);
+}
+
+.section-heading {
+    max-width: 720px;
+    margin-bottom: 4rem;
+}
+
+.section-heading > span,
+.service-kicker {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: var(--main-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+}
+
+.section-heading h2 {
+    font-size: 4.8rem;
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+}
+
+.section-heading p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.7rem;
+    line-height: 1.8;
+}
+
+.services-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(32rem, 0.65fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.service-card,
+.service-details {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+}
+
+.service-card {
+    min-height: 34rem;
+    padding: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.service-card:hover,
+.service-card.active {
+    border-color: var(--main-color);
+    transform: translateY(-0.8rem);
+    box-shadow: 0 0 2.4rem rgba(183, 75, 75, 0.28);
+}
+
+.service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.8rem;
+    height: 5.8rem;
+    margin-bottom: 2rem;
+    color: var(--main-color);
+    background: rgba(183, 75, 75, 0.1);
+    border-radius: 0.8rem;
+    font-size: 2.6rem;
+}
+
+.service-card h3,
+.service-details h3 {
+    font-size: 2.4rem;
+    margin-bottom: 1.2rem;
+}
+
+.service-card p,
+.service-details p,
+.service-details li {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.5rem;
+    line-height: 1.8;
+}
+
+.service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 2rem 0;
+}
+
+.service-tags span {
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.service-button {
+    margin-top: auto;
+    padding: 1rem 1.4rem;
+    color: var(--main-color);
+    background: transparent;
+    border: 1px solid var(--main-color);
+    border-radius: 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.service-button:hover,
+.service-card.active .service-button {
+    color: var(--bg-color);
+    background: var(--main-color);
+}
+
+.service-details {
+    position: sticky;
+    top: 11rem;
+    padding: 2.8rem;
+}
+
+.service-details p {
+    margin-bottom: 2rem;
+}
+
+.service-details ul {
+    display: grid;
+    gap: 1.2rem;
+    list-style: none;
+}
+
+.service-details li {
+    position: relative;
+    padding-left: 2.2rem;
+}
+
+.service-details li::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--main-color);
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   SKILLS
+   ========================================================================== */
+.skills {
+    background: rgba(8, 8, 8, 0.7);
+}
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.skills-column {
+    padding: 2.4rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+}
+
+.skills-column h3 {
+    margin-bottom: 2.4rem;
+    color: var(--main-color);
+    font-size: 2.2rem;
+}
+
+.skill-item {
+    margin-bottom: 2.2rem;
+}
+
+.skill-item:last-child {
+    margin-bottom: 0;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.6rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.5rem;
+}
+
+.skill-info span {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.skill-info strong {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.4rem;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 1rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+}
+
+.skill-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--main-color), #ff7a7a);
+    border-radius: inherit;
+    box-shadow: 0 0 1.4rem rgba(183, 75, 75, 0.5);
+    transition: width 1.2s ease;
+}
+
+.stack-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 3rem;
+}
+
+.stack-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.4rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.stack-badges i {
+    color: var(--main-color);
+    font-size: 1.8rem;
+}
+
+/* ==========================================================================
+   EDUCATION
+   ========================================================================== */
+.education {
+    background: rgba(0, 0, 0, 0.62);
+}
+
+.education-timeline {
+    position: relative;
+    display: grid;
+    gap: 2.4rem;
+    max-width: 950px;
+}
+
+.education-timeline::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: 10rem;
+    width: 0.2rem;
+    background: rgba(183, 75, 75, 0.45);
+}
+
+.education-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+}
+
+.education-item::before {
+    content: "";
+    position: absolute;
+    top: 2.2rem;
+    left: 9.2rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--main-color);
+    border: 0.4rem solid var(--bg-color);
+    border-radius: 50%;
+    box-shadow: 0 0 1.8rem rgba(183, 75, 75, 0.75);
+    z-index: 1;
+}
+
+.education-year {
+    padding-top: 1.8rem;
+    color: var(--main-color);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: right;
+}
+
+.education-content {
+    padding: 2.4rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+    transition: var(--transition);
+}
+
+.education-content:hover {
+    border-color: var(--main-color);
+    transform: translateX(0.8rem);
+    box-shadow: 0 0 2.4rem rgba(183, 75, 75, 0.25);
+}
+
+.education-type {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: var(--main-color);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+}
+
+.education-content h3 {
+    margin-bottom: 1rem;
+    font-size: 2.4rem;
+}
+
+.education-content p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.5rem;
+    line-height: 1.8;
+}
+
+.education-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+}
+
+.education-tags span {
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   EXPERIENCE
+   ========================================================================== */
+.experience {
+    background: rgba(8, 8, 8, 0.7);
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.experience-card {
+    padding: 2.4rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+    transition: var(--transition);
+}
+
+.experience-card:hover {
+    border-color: var(--main-color);
+    transform: translateY(-0.8rem);
+    box-shadow: 0 0 2.4rem rgba(183, 75, 75, 0.25);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.6rem;
+    margin-bottom: 1.6rem;
+}
+
+.experience-header i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 5rem;
+    width: 5rem;
+    height: 5rem;
+    color: var(--main-color);
+    background: rgba(183, 75, 75, 0.1);
+    border-radius: 0.8rem;
+    font-size: 2.2rem;
+}
+
+.experience-date {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    color: var(--main-color);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+}
+
+.experience-card h3 {
+    font-size: 2.2rem;
+}
+
+.experience-card p,
+.experience-card li {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.5rem;
+    line-height: 1.8;
+}
+
+.experience-card ul {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.8rem 0;
+    list-style: none;
+}
+
+.experience-card li {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.experience-card li::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--main-color);
+    border-radius: 50%;
+}
+
+.experience-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.experience-stack span {
+    padding: 0.5rem 1rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.experience-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.experience-stats div {
+    padding: 2rem;
+    text-align: center;
+    background: rgba(183, 75, 75, 0.09);
+    border: 1px solid rgba(183, 75, 75, 0.22);
+    border-radius: 0.8rem;
+}
+
+.experience-stats strong {
+    display: block;
+    color: var(--main-color);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.experience-stats span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(28rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-info {
+    display: grid;
+    gap: 1.6rem;
+}
+
+.contact-card,
+.contact-form {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+}
+
+.contact-card {
+    display: flex;
+    gap: 1.6rem;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    border-color: var(--main-color);
+    transform: translateX(0.6rem);
+    box-shadow: 0 0 2.4rem rgba(183, 75, 75, 0.24);
+}
+
+.contact-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 5rem;
+    width: 5rem;
+    height: 5rem;
+    color: var(--main-color);
+    background: rgba(183, 75, 75, 0.1);
+    border-radius: 0.8rem;
+    font-size: 2.2rem;
+}
+
+.contact-card h3 {
+    margin-bottom: 0.4rem;
+    font-size: 2rem;
+}
+
+.contact-card a,
+.contact-card p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.5rem;
+    line-height: 1.7;
+}
+
+.contact-card a:hover {
+    color: var(--main-color);
+}
+
+.contact-form {
+    display: grid;
+    gap: 1.8rem;
+    padding: 2.4rem;
+}
+
+.form-row {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.form-row label {
+    color: var(--text-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    padding: 1.3rem 1.4rem;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.8rem;
+    font-size: 1.5rem;
+    resize: vertical;
+    transition: var(--transition);
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 0.3rem rgba(183, 75, 75, 0.18);
+}
+
+.form-message {
+    min-height: 2.4rem;
+    color: var(--main-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.form-message[data-status="success"] {
+    color: var(--success-color);
+}
+
+.form-message[data-status="error"] {
+    color: var(--error-color);
+}
+
+/* ==========================================================================
+   ADMIN
+   ========================================================================== */
+.admin-page .admin-nav {
+    position: static;
+    display: block;
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.admin-page .admin-nav a {
+    margin-left: 0;
+}
+
+.admin-main {
+    min-height: 100vh;
+}
+
+.admin-shell {
+    display: grid;
+    align-content: center;
+    gap: 2.4rem;
+}
+
+.admin-heading h1 {
+    font-size: 4.8rem;
+    line-height: 1.1;
+}
+
+.admin-card,
+.admin-panel {
+    max-width: 980px;
+}
+
+.admin-card {
+    width: min(52rem, 100%);
+}
+
+.admin-panel {
+    padding: 2.4rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+    box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.22);
+}
+
+.admin-panel-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-panel-header span {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    color: var(--main-color);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+}
+
+.admin-panel-header h2 {
+    font-size: 2.8rem;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-actions .service-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0;
+}
+
+.messages-list {
+    display: grid;
+    gap: 1.4rem;
+}
+
+.message-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.8rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-color);
+    border-radius: 0.8rem;
+}
+
+.message-card strong {
+    color: var(--text-color);
+    font-size: 1.8rem;
+}
+
+.message-card time,
+.message-card p,
+.message-card footer {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 1.4rem;
+    line-height: 1.7;
+}
+
+.message-card footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.message-card a {
+    color: var(--main-color);
+}
+
+.empty-state {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   COMPONENTES (BOTÕES E ÍCONES)
+   ========================================================================== */
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: transparent;
+    border: 0.2rem solid var(--main-color);
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 3rem 1.5rem 3rem 0;
+    color: var(--main-color);
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    color: var(--bg-color);
+    background: var(--main-color);
+    box-shadow: 0 0 20px var(--main-color);
+    transform: translateY(-5px);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1.2rem 2.8rem;
+    background: var(--main-color);
+    color: var(--text-color);
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    border: 2px solid var(--main-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--main-color);
+    box-shadow: 0 0 20px var(--main-color);
+}
+
+.btn:disabled,
+.service-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* ==========================================================================
+   ANIMAÇÃO DE TEXTO
+   ========================================================================== */
+.typing-text {
+    font-size: 3.4rem;
+    font-weight: 600;
+}
+
+.typing-text span::after {
+    content: "";
+    display: inline-block;
+    width: 0.3rem;
+    height: 3.8rem;
+    background: var(--main-color);
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    animation: cursor 0.6s infinite;
+}
+
+@keyframes cursor {
+    50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVIDADE)
+   ========================================================================== */
+@media (max-width: 1200px) {
+    html { font-size: 55%; }
+}
+
+@media (max-width: 995px) {
+    header { padding: 2rem 4%; }
+    
+    section { padding: 10rem 4% 2rem; }
+
+    .menu-toggle { display: inline-flex; }
+
+    nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 45%;
+        padding: 1rem 3%;
+        background: var(--second-bg-color);
+        border-left: 2px solid var(--main-color);
+        border-bottom: 2px solid var(--main-color);
+        display: none;
+    }
+
+    nav.active { display: block; }
+
+    nav a {
+        display: block;
+        font-size: 2rem;
+        margin: 3rem 0;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        gap: 4rem;
+    }
+
+    .home-content h1 { font-size: 5rem; }
+    
+    .home-img img { width: clamp(22rem, 60vw, 34rem); }
+
+    .services-layout,
+    .services-grid,
+    .skills-layout,
+    .experience-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .service-details {
+        position: static;
+    }
+
+    .admin-page .admin-nav {
+        position: static;
+        display: block;
+        width: auto;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    .admin-page .admin-nav a {
+        font-size: 1.6rem;
+        margin: 0;
+    }
+
+    .admin-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        width: 70%;
+    }
+
+    .section-heading h2 {
+        font-size: 3.8rem;
+    }
+
+    .service-card {
+        min-height: auto;
+    }
+
+    .education-timeline::before,
+    .education-item::before {
+        display: none;
+    }
+
+    .education-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .education-year {
+        padding-top: 0;
+        text-align: left;
+    }
+
+    .education-content:hover {
+        transform: none;
+    }
+
+    .experience-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card:hover {
+        transform: none;
+    }
+
+    .home-content h1 {
+        font-size: 4rem;
+    }
+
+    .home-content h3,
+    .typing-text {
+        font-size: 2.8rem;
+    }
+
+    .admin-heading h1 {
+        font-size: 3.8rem;
+    }
+
+    .admin-actions {
+        width: 100%;
+    }
+
+    .admin-actions .service-button {
+        flex: 1;
+        justify-content: center;
+    }
+}

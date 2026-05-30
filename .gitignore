@@ -1,0 +1,4 @@
+private/messages.json
+private/messages.json.tmp
+private/*.log
+private/*.png
